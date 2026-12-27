@@ -5,7 +5,7 @@
 Install the package via [composer](https://getcomposer.org/):
 
 ```shell
-composer require exlo89/laravel-sevdesk-api
+composer require mapo-89/laravel-sevdesk-api
 ```
 
 To use the Sevdesk API you need an API key. You can find it on your Sevdesk platform

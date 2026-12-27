@@ -9,6 +9,10 @@
 /.scrutinizer.yml   export-ignore
 /tests              export-ignore
 /.editorconfig      export-ignore
+/.release           export-ignore
+/.release/**        export-ignore
+/.github/scripts/releases.mjs export-ignore
+/.github/workflows/release-policy.yml export-ignore
 /docs
 /.phpunit.result.cache
 /CONTRIBUTING.md
