@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/packagist/v/mapo-89/laravel-sevdesk-api.svg?label=version&color=03a9f4)](https://packagist.org/packages/mapo-89/laravel-sevdesk-api)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.md)
-[![PHP in CI](https://img.shields.io/badge/PHP%20in%20CI-8.5-777BB4.svg?logo=php&logoColor=white)](.github/workflows/testing.yml)
+[![PHP in CI](https://img.shields.io/badge/PHP%20in%20CI-8.3%E2%80%938.6-777BB4.svg?logo=php&logoColor=white)](.github/workflows/testing.yml)
 [![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/)
 [![Total Downloads](https://img.shields.io/packagist/dt/mapo-89/laravel-sevdesk-api.svg)](https://packagist.org/packages/mapo-89/laravel-sevdesk-api)
 [![GitHub Actions](https://github.com/mapo-89/laravel-sevdesk-api/actions/workflows/testing.yml/badge.svg?branch=main)](https://github.com/mapo-89/laravel-sevdesk-api/actions/workflows/testing.yml)
@@ -22,8 +22,8 @@ orders, and credit notes.
 - Laravel 12 or 13
 - A Sevdesk account and an API token
 
-Both Laravel versions are tested on PHP 8.5. Support and CI coverage for Laravel 9
-and 10 have ended.
+CI tests Laravel 12 on PHP 8.3–8.5 and Laravel 13 on PHP 8.3–8.6.
+Support and CI coverage for Laravel 9 and 10 have ended.
 
 ## Installation
 
