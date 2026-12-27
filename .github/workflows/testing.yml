@@ -41,7 +41,7 @@ jobs:
                     tools: composer:v2
 
             -   name: Cache dependencies
-                uses: actions/cache@v3
+                uses: actions/cache@v6
                 with:
                     path: ~/.composer/cache/files
                     key: dependencies-${{ matrix.dependency-version }}-laravel-${{ matrix.laravel }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
