@@ -2,6 +2,22 @@
 
 All notable changes to `laravel-sevdesk-api` will be documented in this file
 
+## v2.0.0 - 2026-12-28
+
+### 💥 Breaking Changes
+- End Laravel 9 and 10 support and test Laravel 12 and 13
+- Rename Composer package to mapo-89/laravel-sevdesk-api
+
+### 📦 Dependencies
+- Enable Dependabot version updates
+- Bump actions/checkout from 2 to 7
+- Bump actions/cache from 3 to 6
+- Allow Guzzle 8
+
+### 🔧 Chores
+- Integrate local release tooling
+- Expand PHP compatibility matrix
+
 ## 1.0.3 - 2025-07-26
 - add send by support for invoice
 - update documentation
