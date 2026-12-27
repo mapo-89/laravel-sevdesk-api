@@ -1,5 +1,5 @@
 {
-    "name": "exlo89/laravel-sevdesk-api",
+    "name": "mapo-89/laravel-sevdesk-api",
     "description": "A helpful Sevdesk API client for Laravel.",
     "authors": [
         {
@@ -8,7 +8,7 @@
             "role": "Developer"
         }
     ],
-    "homepage": "https://github.com/exlo89/laravel-sevdesk-api",
+    "homepage": "https://github.com/mapo-89/laravel-sevdesk-api",
     "license": "MIT",
     "keywords": [
         "php",
@@ -22,10 +22,9 @@
         "guzzlehttp/guzzle": "^7.2 || ^8.0"
     },
     "require-dev": {
-        "orchestra/testbench": "^6.0|^7.0|^8.0",
-        "phpunit/phpunit": "^9.0"
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
     },
-    "minimum-stability": "dev",
     "autoload": {
         "psr-4": {
             "Exlo89\\LaravelSevdeskApi\\": "src"

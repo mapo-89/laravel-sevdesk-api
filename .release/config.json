@@ -1,0 +1,19 @@
+{
+    "schema": 1,
+    "repository": "laravel-sevdesk-api",
+    "hosting": "github",
+    "tag_prefix": "v",
+    "language": "en",
+    "baseline_version": "1.0.4",
+    "baseline_commit": "2b1c6b095dbcad2d94e794ca862b8df77ac0c429",
+    "version_commit": false,
+    "release_branches": ["main"],
+    "branch_workflow": {
+        "main": "main",
+        "release_prefix": "release/",
+        "prepare_ci": {
+            "workflows": ["testing.yml", "release-policy.yml"],
+            "repository": "mapo-89/laravel-sevdesk-api"
+        }
+    }
+}
