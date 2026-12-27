@@ -1,10 +1,10 @@
 # Laravel Sevdesk API
 
-[![Version](https://img.shields.io/packagist/v/exlo89/laravel-sevdesk-api.svg?label=version&color=03a9f4)](https://packagist.org/packages/exlo89/laravel-sevdesk-api)
+[![Version](https://img.shields.io/packagist/v/mapo-89/laravel-sevdesk-api.svg?label=version&color=03a9f4)](https://packagist.org/packages/mapo-89/laravel-sevdesk-api)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.md)
 [![PHP in CI](https://img.shields.io/badge/PHP%20in%20CI-8.5-777BB4.svg?logo=php&logoColor=white)](.github/workflows/testing.yml)
 [![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/)
-[![Total Downloads](https://img.shields.io/packagist/dt/exlo89/laravel-sevdesk-api.svg)](https://packagist.org/packages/exlo89/laravel-sevdesk-api)
+[![Total Downloads](https://img.shields.io/packagist/dt/mapo-89/laravel-sevdesk-api.svg)](https://packagist.org/packages/mapo-89/laravel-sevdesk-api)
 [![GitHub Actions](https://github.com/mapo-89/laravel-sevdesk-api/actions/workflows/testing.yml/badge.svg?branch=main)](https://github.com/mapo-89/laravel-sevdesk-api/actions/workflows/testing.yml)
 [![GitHub issues](https://img.shields.io/github/issues/mapo-89/laravel-sevdesk-api.svg)](https://github.com/mapo-89/laravel-sevdesk-api/issues)
 [![GitHub stars](https://img.shields.io/github/stars/mapo-89/laravel-sevdesk-api.svg?style=flat)](https://github.com/mapo-89/laravel-sevdesk-api/stargazers)
@@ -28,10 +28,17 @@ and 10 have ended.
 ## Installation
 
 ```bash
-composer require exlo89/laravel-sevdesk-api
+composer require mapo-89/laravel-sevdesk-api
 ```
 
-The Packagist package is published from the [upstream repository](https://github.com/exlo89/laravel-sevdesk-api).
+If your application directly requires `exlo89/laravel-sevdesk-api`, replace that
+requirement before installing this package. Both packages expose the same PHP
+namespace.
+
+```bash
+composer remove exlo89/laravel-sevdesk-api --no-update
+composer require mapo-89/laravel-sevdesk-api
+```
 
 Laravel discovers the service provider and facade automatically. Set the API
 token in your application's `.env` file.
@@ -70,7 +77,7 @@ $sevdesk = SevdeskApi::make();
 $drafts = $sevdesk->invoice()->allDraft();
 ```
 
-See the [package documentation](https://exlo89.github.io/laravel-sevdesk-api)
+See the [package documentation](docs/README.md)
 for more examples and the [Sevdesk REST API documentation](https://hilfe.sevdesk.de/knowledge/sevdesk-rest-full-api)
 for endpoint details.
 
