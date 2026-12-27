@@ -85,7 +85,8 @@ Tests use simulated API responses and run without Sevdesk credentials. CI checks
 stable minimum and current stable dependency resolutions for Laravel 12 with
 Testbench 10 and PHPUnit 11, and for Laravel 13 with Testbench 11 and PHPUnit 12.
 
-See [CONTRIBUTING](CONTRIBUTING.md) and [CHANGELOG](CHANGELOG.md).
+See [CONTRIBUTING](CONTRIBUTING.md) and the [release guide](.release/README.md)
+for development and release preparation. Changes are listed in [CHANGELOG](CHANGELOG.md).
 
 ## Security
 

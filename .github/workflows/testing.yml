@@ -1,6 +1,10 @@
 name: Test
 
-on: [push, pull_request, workflow_dispatch]
+on:
+    push:
+    pull_request:
+        types: [opened, synchronize, reopened, edited, ready_for_review]
+    workflow_dispatch:
 
 permissions:
     contents: read
