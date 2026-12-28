@@ -5,13 +5,13 @@
  * @copyright 2024 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api\Utils;
+namespace Mapo89\LaravelSevdeskApi\Api\Utils;
 
 use Exception;
-use Exlo89\LaravelSevdeskApi\Constants\Country;
-use Exlo89\LaravelSevdeskApi\Constants\CreditNoteStatus;
-use Exlo89\LaravelSevdeskApi\Constants\InvoiceStatus;
-use Exlo89\LaravelSevdeskApi\Constants\OrderStatus;
+use Mapo89\LaravelSevdeskApi\Constants\Country;
+use Mapo89\LaravelSevdeskApi\Constants\CreditNoteStatus;
+use Mapo89\LaravelSevdeskApi\Constants\InvoiceStatus;
+use Mapo89\LaravelSevdeskApi\Constants\OrderStatus;
 
 class DocumentHelper
 {

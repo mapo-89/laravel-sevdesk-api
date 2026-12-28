@@ -5,13 +5,13 @@
  * @copyright 2021 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api;
+namespace Mapo89\LaravelSevdeskApi\Api;
 
-use Exlo89\LaravelSevdeskApi\Models\SevContactAddress;
+use Mapo89\LaravelSevdeskApi\Models\SevContactAddress;
 use Illuminate\Support\Collection;
-use Exlo89\LaravelSevdeskApi\Constants\Country;
-use Exlo89\LaravelSevdeskApi\Api\Utils\ApiClient;
-use Exlo89\LaravelSevdeskApi\Api\Utils\Routes;
+use Mapo89\LaravelSevdeskApi\Constants\Country;
+use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
+use Mapo89\LaravelSevdeskApi\Api\Utils\Routes;
 
 /**
  * Sevdesk Contact Address Api

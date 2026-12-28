@@ -23,7 +23,7 @@ SEVDESK_API_TOKEN=xxxxxxxx
 Optionally you can publish the config file with:
 
 ```bash
-php artisan vendor:publish --provider="Exlo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
+php artisan vendor:publish --provider="Mapo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
 ```
 
 ## Usage

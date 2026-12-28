@@ -5,15 +5,15 @@
  * @copyright 2024 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api;
+namespace Mapo89\LaravelSevdeskApi\Api;
 
 use Exception;
-use Exlo89\LaravelSevdeskApi\Api\Utils\ApiClient;
-use Exlo89\LaravelSevdeskApi\Api\Utils\DocumentHelper;
-use Exlo89\LaravelSevdeskApi\Api\Utils\Routes;
-use Exlo89\LaravelSevdeskApi\Constants\OrderStatus;
-use Exlo89\LaravelSevdeskApi\Constants\OrderType;
-use Exlo89\LaravelSevdeskApi\Models\SevOrder;
+use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
+use Mapo89\LaravelSevdeskApi\Api\Utils\DocumentHelper;
+use Mapo89\LaravelSevdeskApi\Api\Utils\Routes;
+use Mapo89\LaravelSevdeskApi\Constants\OrderStatus;
+use Mapo89\LaravelSevdeskApi\Constants\OrderType;
+use Mapo89\LaravelSevdeskApi\Models\SevOrder;
 use Illuminate\Support\Collection;
 
 /**

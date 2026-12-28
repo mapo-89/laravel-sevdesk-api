@@ -5,9 +5,9 @@
  * @copyright 2024 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Console;
+namespace Mapo89\LaravelSevdeskApi\Console;
 
-use Exlo89\LaravelSevdeskApi\Facades\SevdeskApi;
+use Mapo89\LaravelSevdeskApi\Facades\SevdeskApi;
 use Illuminate\Console\Command;
 use Illuminate\Validation\UnauthorizedException;
 

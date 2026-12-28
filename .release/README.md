@@ -65,5 +65,3 @@ An authorized release merge goes through the reviewed PR as a merge commit
 titled `🚀 Release: X.Y.Z`. A later release tag must identify that merge
 commit. After publication is authorized, register
 `mapo-89/laravel-sevdesk-api` on Packagist using this repository as its source.
-The [upstream package](https://packagist.org/packages/exlo89/laravel-sevdesk-api)
-has its own Packagist entry.

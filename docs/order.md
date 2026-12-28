@@ -21,7 +21,7 @@ The default order type is `AN` but you can choose between 3 different order type
 There is an order type constant class in the package. You can use it like this:
 
 ```php
-use Exlo89\LaravelSevdeskApi\Constants\OrderType;   // import the class
+use Mapo89\LaravelSevdeskApi\Constants\OrderType;   // import the class
 
 $sevdeskApi->order()->all(OrderType::PROPOSAL);     // use it for example to filter by order type
 ```
@@ -49,9 +49,9 @@ $sevdeskApi->order()->allPartialCalculated();
 $sevdeskApi->order()->allCalculated();
 
 // with order type
-$sevdeskApi->order()->all(\Exlo89\LaravelSevdeskApi\Constants\OrderType::PROPOSAL);
-$sevdeskApi->order()->allCancelled(\Exlo89\LaravelSevdeskApi\Constants\OrderType::ORDER_CONFIRMATION);
-$sevdeskApi->order()->allAccepted(\Exlo89\LaravelSevdeskApi\Constants\OrderType::DELIVERY_NODE);
+$sevdeskApi->order()->all(\Mapo89\LaravelSevdeskApi\Constants\OrderType::PROPOSAL);
+$sevdeskApi->order()->allCancelled(\Mapo89\LaravelSevdeskApi\Constants\OrderType::ORDER_CONFIRMATION);
+$sevdeskApi->order()->allAccepted(\Mapo89\LaravelSevdeskApi\Constants\OrderType::DELIVERY_NODE);
 ```
 
 To filter orders by contact, call the `allByContact()` function with the contact ID as `$contactId`

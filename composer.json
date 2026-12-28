@@ -27,12 +27,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Exlo89\\LaravelSevdeskApi\\": "src"
+            "Mapo89\\LaravelSevdeskApi\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Exlo89\\LaravelSevdeskApi\\Tests\\": "tests"
+            "Mapo89\\LaravelSevdeskApi\\Tests\\": "tests"
         }
     },
     "scripts": {
@@ -45,10 +45,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Exlo89\\LaravelSevdeskApi\\SevdeskApiServiceProvider"
+                "Mapo89\\LaravelSevdeskApi\\SevdeskApiServiceProvider"
             ],
             "aliases": {
-                "SevdeskApi": "Exlo89\\LaravelSevdeskApi\\Facades\\SevdeskApi"
+                "SevdeskApi": "Mapo89\\LaravelSevdeskApi\\Facades\\SevdeskApi"
             }
         }
     }

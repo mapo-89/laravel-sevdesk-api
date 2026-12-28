@@ -5,7 +5,7 @@
  * @copyright 2021 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api\Utils;
+namespace Mapo89\LaravelSevdeskApi\Api\Utils;
 
 class Routes
 {

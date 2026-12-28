@@ -31,14 +31,9 @@ Support and CI coverage for Laravel 9 and 10 have ended.
 composer require mapo-89/laravel-sevdesk-api
 ```
 
-If your application directly requires `exlo89/laravel-sevdesk-api`, replace that
-requirement before installing this package. Both packages expose the same PHP
-namespace.
-
-```bash
-composer remove exlo89/laravel-sevdesk-api --no-update
-composer require mapo-89/laravel-sevdesk-api
-```
+If you are migrating from the original package, replace its Composer requirement
+with the package above. Update imports and manually registered service providers
+to the `Mapo89\LaravelSevdeskApi` namespace.
 
 Laravel discovers the service provider and facade automatically. Set the API
 token in your application's `.env` file.
@@ -52,7 +47,7 @@ SEVDESK_API_TOKEN=your_sevdesk_api_token
 Optionally publish `config/sevdesk-api.php`.
 
 ```bash
-php artisan vendor:publish --provider="Exlo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag=config
+php artisan vendor:publish --provider="Mapo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag=config
 ```
 
 | Option | Environment variable | Default | Purpose |
@@ -71,7 +66,7 @@ Run `php artisan sevdesk:user` to look up the user ID for `SEVDESK_SEV_USER`.
 ## Usage
 
 ```php
-use Exlo89\LaravelSevdeskApi\Facades\SevdeskApi;
+use Mapo89\LaravelSevdeskApi\Facades\SevdeskApi;
 
 $sevdesk = SevdeskApi::make();
 $drafts = $sevdesk->invoice()->allDraft();
@@ -101,7 +96,7 @@ Report security issues by email to [hello@martin-appelmann.de](mailto:hello@mart
 
 ## Credits and license
 
-- [Martin Appelmann](https://github.com/exlo89), original author and [project contact](https://martin-appelmann.de)
+- Martin Appelmann, original author
 - [All contributors](https://github.com/mapo-89/laravel-sevdesk-api/graphs/contributors)
 
 The package was generated with the [Laravel Package Boilerplate](https://laravelpackageboilerplate.com).

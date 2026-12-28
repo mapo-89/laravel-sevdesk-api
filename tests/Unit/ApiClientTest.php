@@ -1,9 +1,9 @@
 <?php
 
-namespace Exlo89\LaravelSevdeskApi\Tests\Unit;
+namespace Mapo89\LaravelSevdeskApi\Tests\Unit;
 
-use Exlo89\LaravelSevdeskApi\Api\Utils\ApiClient;
-use Exlo89\LaravelSevdeskApi\Tests\TestCase;
+use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
+use Mapo89\LaravelSevdeskApi\Tests\TestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;

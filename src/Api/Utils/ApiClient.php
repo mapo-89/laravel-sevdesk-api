@@ -5,9 +5,9 @@
  * @copyright 2021 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api\Utils;
+namespace Mapo89\LaravelSevdeskApi\Api\Utils;
 
-use Exlo89\LaravelSevdeskApi\Models\SevSequence;
+use Mapo89\LaravelSevdeskApi\Models\SevSequence;
 use Illuminate\Validation\UnauthorizedException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use GuzzleHttp\Exception\BadResponseException;

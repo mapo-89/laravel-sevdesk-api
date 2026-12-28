@@ -5,11 +5,11 @@
  * @copyright 2023 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Console;
+namespace Mapo89\LaravelSevdeskApi\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Validation\UnauthorizedException;
-use Exlo89\LaravelSevdeskApi\Facades\SevdeskApi;
+use Mapo89\LaravelSevdeskApi\Facades\SevdeskApi;
 
 class RetrieveSevUser extends Command
 {

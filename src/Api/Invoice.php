@@ -5,16 +5,16 @@
  * @copyright 2022 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api;
+namespace Mapo89\LaravelSevdeskApi\Api;
 
 use Exception;
-use Exlo89\LaravelSevdeskApi\Api\Utils\DocumentHelper;
-use Exlo89\LaravelSevdeskApi\Constants\InvoiceStatus;
-use Exlo89\LaravelSevdeskApi\Models\SevInvoice;
-use Exlo89\LaravelSevdeskApi\Models\SevSequence;
+use Mapo89\LaravelSevdeskApi\Api\Utils\DocumentHelper;
+use Mapo89\LaravelSevdeskApi\Constants\InvoiceStatus;
+use Mapo89\LaravelSevdeskApi\Models\SevInvoice;
+use Mapo89\LaravelSevdeskApi\Models\SevSequence;
 use Illuminate\Support\Collection;
-use Exlo89\LaravelSevdeskApi\Api\Utils\ApiClient;
-use Exlo89\LaravelSevdeskApi\Api\Utils\Routes;
+use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
+use Mapo89\LaravelSevdeskApi\Api\Utils\Routes;
 
 /**
  * Sevdesk Invoice Api

@@ -5,11 +5,11 @@
  * @copyright 2021 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi;
+namespace Mapo89\LaravelSevdeskApi;
 
-use Exlo89\LaravelSevdeskApi\Console\RetrieveSevVersion;
+use Mapo89\LaravelSevdeskApi\Console\RetrieveSevVersion;
 use Illuminate\Support\ServiceProvider;
-use Exlo89\LaravelSevdeskApi\Console\RetrieveSevUser;
+use Mapo89\LaravelSevdeskApi\Console\RetrieveSevUser;
 
 class SevdeskApiServiceProvider extends ServiceProvider
 {

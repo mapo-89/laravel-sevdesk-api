@@ -23,7 +23,7 @@ SEVDESK_API_TOKEN=xxxxxxxx
 Optional kannst du dir auch die configs Datei kopieren lassen:
 
 ```bash
-php artisan vendor:publish --provider="Exlo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
+php artisan vendor:publish --provider="Mapo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
 ```
 
 ## Usage

@@ -22,7 +22,7 @@ Der Standard Angebotstyp ist `AN`, aber du kannst zwischen 3 verschiedenen Angeb
 Es gibt eine OrderType Klasse im Package. Du kannst sie wie folgt verwenden:
 
 ```php
-use Exlo89\LaravelSevdeskApi\Constants\OrderType;   // importiere die Klasse
+use Mapo89\LaravelSevdeskApi\Constants\OrderType;   // importiere die Klasse
 
 $sevdeskApi->order()->all(OrderType::PROPOSAL);     // verwenden z.B. um nach Angebotstyp zu filtern
 ```
@@ -51,9 +51,9 @@ $sevdeskApi->order()->allPartialCalculated();
 $sevdeskApi->order()->allCalculated();
 
 // mit Angebotstyp
-$sevdeskApi->order()->all(\Exlo89\LaravelSevdeskApi\Constants\OrderType::PROPOSAL);
-$sevdeskApi->order()->allCancelled(\Exlo89\LaravelSevdeskApi\Constants\OrderType::ORDER_CONFIRMATION);
-$sevdeskApi->order()->allAccepted(\Exlo89\LaravelSevdeskApi\Constants\OrderType::DELIVERY_NODE);
+$sevdeskApi->order()->all(\Mapo89\LaravelSevdeskApi\Constants\OrderType::PROPOSAL);
+$sevdeskApi->order()->allCancelled(\Mapo89\LaravelSevdeskApi\Constants\OrderType::ORDER_CONFIRMATION);
+$sevdeskApi->order()->allAccepted(\Mapo89\LaravelSevdeskApi\Constants\OrderType::DELIVERY_NODE);
 ```
 
 Um Angebote nach Kontakten zu filtern, rufe die Funktion `allByContact()` mit der Kontakt ID als `$contactId` Parameter

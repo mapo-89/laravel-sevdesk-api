@@ -31,7 +31,7 @@ $sevdeskApi = SevdeskApi::make();
 Execute the following command to edit the configuration file.
 
 ```shell
-php artisan vendor:publish --provider="Exlo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
+php artisan vendor:publish --provider="Mapo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
 ```
 
 After execution you will find the file in the `config` folder in your Laravel project.

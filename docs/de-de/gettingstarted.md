@@ -8,6 +8,9 @@ Installiere das Package über [composer](https://getcomposer.org/):
 composer require mapo-89/laravel-sevdesk-api
 ```
 
+Passe bei einer Migration vorhandene Imports und manuell registrierte
+Service Provider an den Namespace `Mapo89\LaravelSevdeskApi` an.
+
 Um die API von Sevdesk zu nutzen, benötigst du einen API-Schlüssel. Diesen findest du auf deiner Sevdesk-Plattform
 unter ["Einstellungen" > "Benutzer"](https://my.sevdesk.de/#/admin/userManagement). Wähle den Admin Benutzer aus und
 ganz unten im "API-Token" Bereich, erhälst du den Schlüssel.
@@ -31,7 +34,7 @@ $sevdeskApi = SevdeskApi::make();
 Führe folgenden Befehl aus um die Konfigurationsdatei zu bearbeiten.
 
 ```shell
-php artisan vendor:publish --provider="Exlo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
+php artisan vendor:publish --provider="Mapo89\LaravelSevdeskApi\SevdeskApiServiceProvider" --tag="config"
 ```
 
 Nach der Ausführung findest du die Datei in dem `config` Ordner in deinem Laravel Projekt.

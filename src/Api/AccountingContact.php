@@ -5,12 +5,12 @@
  * @copyright 2023 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api;
+namespace Mapo89\LaravelSevdeskApi\Api;
 
-use Exlo89\LaravelSevdeskApi\Api\Utils\ApiClient;
-use Exlo89\LaravelSevdeskApi\Api\Utils\Routes;
-use Exlo89\LaravelSevdeskApi\Models\SevAccountingContact;
-use Exlo89\LaravelSevdeskApi\Models\SevContact;
+use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
+use Mapo89\LaravelSevdeskApi\Api\Utils\Routes;
+use Mapo89\LaravelSevdeskApi\Models\SevAccountingContact;
+use Mapo89\LaravelSevdeskApi\Models\SevContact;
 use Illuminate\Support\Collection;
 
 
