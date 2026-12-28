@@ -21,7 +21,8 @@ class RetrieveSevUser extends Command
     {
         $this->info('Check Sevdesk API Key');
         try {
-            if (env('SEVDESK_API_TOKEN') !== null && env('SEVDESK_API_TOKEN') !== '') {
+            $token = config('sevdesk-api.api_token');
+            if ($token !== null && $token !== '') {
                 $intance = SevdeskApi::make();
                 $this->info('Start user request');
                 $users = $intance->user()->all();
