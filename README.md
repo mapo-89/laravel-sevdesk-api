@@ -19,6 +19,7 @@ orders, and credit notes.
 
 ## Requirements
 
+- PHP 8.3 or later in the PHP 8 series
 - Laravel 12 or 13
 - A Sevdesk account and an API token
 
