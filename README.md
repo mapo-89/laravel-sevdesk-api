@@ -110,7 +110,7 @@ for development and release preparation. Changes are listed in [CHANGELOG](CHANG
 
 ## Security
 
-Report security issues by email to [hello@martin-appelmann.de](mailto:hello@martin-appelmann.de?subject=Laravel%20Sevdesk%20Issue).
+Report security issues to [info@postler.de](mailto:info@postler.de).
 
 ## Credits and license
 
