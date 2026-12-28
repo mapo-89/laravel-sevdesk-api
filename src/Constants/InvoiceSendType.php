@@ -5,7 +5,7 @@
  * @copyright 2025 Titus Kirch
  */
 
-namespace Exlo89\LaravelSevdeskApi\Constants;
+namespace Mapo89\LaravelSevdeskApi\Constants;
 
 /**
  * Sevdesk Invoice Send Type

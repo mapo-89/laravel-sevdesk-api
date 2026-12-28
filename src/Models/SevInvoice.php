@@ -5,7 +5,7 @@
  * @copyright 2023 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Models;
+namespace Mapo89\LaravelSevdeskApi\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

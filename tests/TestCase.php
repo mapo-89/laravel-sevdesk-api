@@ -1,8 +1,8 @@
 <?php
 
-namespace Exlo89\LaravelSevdeskApi\Tests;
+namespace Mapo89\LaravelSevdeskApi\Tests;
 
-use Exlo89\LaravelSevdeskApi\SevdeskApiServiceProvider;
+use Mapo89\LaravelSevdeskApi\SevdeskApiServiceProvider;
 use Orchestra\Testbench\TestCase as OrchestraTestCase;
 
 class TestCase extends OrchestraTestCase

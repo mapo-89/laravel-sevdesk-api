@@ -5,16 +5,17 @@
  * @copyright 2022 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api;
+namespace Mapo89\LaravelSevdeskApi\Api;
 
 use Exception;
-use Exlo89\LaravelSevdeskApi\Api\Utils\DocumentHelper;
-use Exlo89\LaravelSevdeskApi\Constants\InvoiceStatus;
-use Exlo89\LaravelSevdeskApi\Models\SevInvoice;
-use Exlo89\LaravelSevdeskApi\Models\SevSequence;
+use Mapo89\LaravelSevdeskApi\Api\Utils\DocumentHelper;
+use Mapo89\LaravelSevdeskApi\Constants\InvoiceStatus;
+use Mapo89\LaravelSevdeskApi\Models\SevInvoice;
+use Mapo89\LaravelSevdeskApi\Models\SevSequence;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
-use Exlo89\LaravelSevdeskApi\Api\Utils\ApiClient;
-use Exlo89\LaravelSevdeskApi\Api\Utils\Routes;
+use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
+use Mapo89\LaravelSevdeskApi\Api\Utils\Routes;
 
 /**
  * Sevdesk Invoice Api
@@ -203,6 +204,31 @@ class Invoice extends ApiClient
 
         // Call the _get method with the constructed query string
         return Collection::make($this->_get(Routes::INVOICE . '?' . $queryString));
+    }
+
+    /**
+     * Retrieve a single invoice by its sevDesk ID.
+     */
+    public function get(int|string $invoiceId): SevInvoice
+    {
+        $invoices = $this->_get(Routes::INVOICE . '/' . rawurlencode((string) $invoiceId));
+        if (!isset($invoices[0])) {
+            throw (new ModelNotFoundException())->setModel(SevInvoice::class, [$invoiceId]);
+        }
+
+        return SevInvoice::make($invoices[0]);
+    }
+
+    /**
+     * Retrieve a page of invoice positions with optional comma-separated embeds.
+     */
+    public function getPositions(int|string $invoiceId, int $offset = 0, int $limit = 100, ?string $embed = null): Collection
+    {
+        return Collection::make($this->_get(Routes::INVOICE . '/' . rawurlencode((string) $invoiceId) . '/getPositions', [
+            'offset' => $offset,
+            'limit' => $limit,
+            'embed' => $embed,
+        ]));
     }
 
     // =========================== create ====================================

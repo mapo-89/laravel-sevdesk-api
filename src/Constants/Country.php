@@ -5,7 +5,7 @@
  * @copyright 2021 Martin Appelmann/
  */
 
-namespace Exlo89\LaravelSevdeskApi\Constants;
+namespace Mapo89\LaravelSevdeskApi\Constants;
 
 class Country
 {

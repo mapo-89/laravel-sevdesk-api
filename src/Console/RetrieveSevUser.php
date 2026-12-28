@@ -5,11 +5,11 @@
  * @copyright 2023 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Console;
+namespace Mapo89\LaravelSevdeskApi\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Validation\UnauthorizedException;
-use Exlo89\LaravelSevdeskApi\Facades\SevdeskApi;
+use Mapo89\LaravelSevdeskApi\Facades\SevdeskApi;
 
 class RetrieveSevUser extends Command
 {
@@ -21,7 +21,8 @@ class RetrieveSevUser extends Command
     {
         $this->info('Check Sevdesk API Key');
         try {
-            if (env('SEVDESK_API_TOKEN') !== null && env('SEVDESK_API_TOKEN') !== '') {
+            $token = config('sevdesk-api.api_token');
+            if ($token !== null && $token !== '') {
                 $intance = SevdeskApi::make();
                 $this->info('Start user request');
                 $users = $intance->user()->all();

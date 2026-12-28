@@ -5,13 +5,13 @@
  * @copyright 2024 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api\Utils;
+namespace Mapo89\LaravelSevdeskApi\Api\Utils;
 
 use Exception;
-use Exlo89\LaravelSevdeskApi\Constants\Country;
-use Exlo89\LaravelSevdeskApi\Constants\CreditNoteStatus;
-use Exlo89\LaravelSevdeskApi\Constants\InvoiceStatus;
-use Exlo89\LaravelSevdeskApi\Constants\OrderStatus;
+use Mapo89\LaravelSevdeskApi\Constants\Country;
+use Mapo89\LaravelSevdeskApi\Constants\CreditNoteStatus;
+use Mapo89\LaravelSevdeskApi\Constants\InvoiceStatus;
+use Mapo89\LaravelSevdeskApi\Constants\OrderStatus;
 
 class DocumentHelper
 {
@@ -43,7 +43,8 @@ class DocumentHelper
      */
     static private function validateConfigs(array $configs): array
     {
-        if (empty($configs['taxRate'])) {
+        $taxRate = $configs['taxRate'] ?? null;
+        if (empty($taxRate) && !is_numeric($taxRate)) {
             throw new Exception('Configuration parameter not found: tax_rate');
         }
         if (empty($configs['taxText'])) {
@@ -123,7 +124,7 @@ class DocumentHelper
      * @return array
      * @throws Exception
      */
-    static function getCreditNoteParameters(string $contactId, array $items, array $parameters, array $configs = null): array
+    static function getCreditNoteParameters(string $contactId, array $items, array $parameters, ?array $configs = null): array
     {
         // set and validate config values
         $configs = $configs ?? self::getDefaultConfigs();
@@ -192,7 +193,7 @@ class DocumentHelper
      * @return array
      * @throws Exception
      */
-    static function getInvoiceParameters(string $contactId, array $items, array $parameters, array $configs = null): array
+    static function getInvoiceParameters(string $contactId, array $items, array $parameters, ?array $configs = null): array
     {
         // set and validate config values
         $configs = $configs ?? self::getDefaultConfigs();
@@ -270,7 +271,7 @@ class DocumentHelper
      * @return array
      * @throws Exception
      */
-    static function getOrderParameters(string $contactId, array $items, array $parameters, array $configs = null): array
+    static function getOrderParameters(string $contactId, array $items, array $parameters, ?array $configs = null): array
     {
         // set and validate config values
         $configs = $configs ?? self::getDefaultConfigs();

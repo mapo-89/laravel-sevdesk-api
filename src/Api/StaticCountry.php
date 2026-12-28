@@ -5,10 +5,10 @@
  * @copyright 2021 Martin Appelmann/
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api;
+namespace Mapo89\LaravelSevdeskApi\Api;
 
-use Exlo89\LaravelSevdeskApi\Api\Utils\ApiClient;
-use Exlo89\LaravelSevdeskApi\Api\Utils\Routes;
+use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
+use Mapo89\LaravelSevdeskApi\Api\Utils\Routes;
 use Illuminate\Support\Collection;
 
 /**

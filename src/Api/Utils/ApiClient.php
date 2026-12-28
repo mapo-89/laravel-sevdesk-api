@@ -5,13 +5,14 @@
  * @copyright 2021 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Api\Utils;
+namespace Mapo89\LaravelSevdeskApi\Api\Utils;
 
-use Exlo89\LaravelSevdeskApi\Models\SevSequence;
+use Mapo89\LaravelSevdeskApi\Models\SevSequence;
 use Illuminate\Validation\UnauthorizedException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Uri;
 
 class ApiClient
 {
@@ -45,10 +46,19 @@ class ApiClient
                 'Accept'        => 'application/json'
             ];
 
-            $response = $this->getClient()->{$httpMethod}('api/v1/' . $url, [
-                'headers' => $headers,
-                'json'    => $parameters
-            ]);
+            $uri = 'api/v1/' . $url;
+            $options = ['headers' => $headers];
+            if (strtolower($httpMethod) === 'get') {
+                $query = http_build_query($parameters, '', '&', PHP_QUERY_RFC3986);
+                if ($query !== '') {
+                    $existingQuery = (new Uri($uri))->getQuery();
+                    $options['query'] = $existingQuery === '' ? $query : $existingQuery . '&' . $query;
+                }
+            } else {
+                $options['json'] = $parameters;
+            }
+
+            $response = $this->getClient()->{$httpMethod}($uri, $options);
             $responseBody = json_decode((string)$response->getBody(), true);
             return $responseBody['objects'];
         } catch (BadResponseException $exception) {

@@ -5,9 +5,9 @@
  * @copyright 2024 Martin Appelmann
  */
 
-namespace Exlo89\LaravelSevdeskApi\Console;
+namespace Mapo89\LaravelSevdeskApi\Console;
 
-use Exlo89\LaravelSevdeskApi\Facades\SevdeskApi;
+use Mapo89\LaravelSevdeskApi\Facades\SevdeskApi;
 use Illuminate\Console\Command;
 use Illuminate\Validation\UnauthorizedException;
 
@@ -21,7 +21,8 @@ class RetrieveSevVersion extends Command
     {
         $this->info('Check Sevdesk API Key');
         try {
-            if (env('SEVDESK_API_TOKEN') !== null && env('SEVDESK_API_TOKEN') !== '') {
+            $token = config('sevdesk-api.api_token');
+            if ($token !== null && $token !== '') {
                 $intance = SevdeskApi::make();
                 $this->info('Your sevdesk api version is: ' . $intance->tools()->version()['version']);
             } else {
