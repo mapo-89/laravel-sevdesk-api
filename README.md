@@ -79,6 +79,20 @@ $proposals = $sevdesk->order()->all(OrderType::PROPOSAL);
 $draftCreditNotes = $sevdesk->creditNote()->allDraft();
 ```
 
+### Retrieve documents and positions
+
+Replace the example IDs with the IDs of an existing invoice and order. The
+position methods return Laravel collections and accept `offset`, `limit`, and an
+optional comma-separated `embed` list.
+
+```php
+$invoice = $sevdesk->invoice()->get(123);
+$invoicePositions = $sevdesk->invoice()->getPositions(123, offset: 0, limit: 25, embed: 'part,unity');
+
+$order = $sevdesk->order()->get(456);
+$orderPositions = $sevdesk->order()->getPositions(456, offset: 0, limit: 25);
+```
+
 ### Create a draft invoice
 
 Set `SEVDESK_SEV_USER` to a valid Sevdesk user ID and replace `123` with

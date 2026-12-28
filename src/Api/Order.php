@@ -14,6 +14,7 @@ use Mapo89\LaravelSevdeskApi\Api\Utils\Routes;
 use Mapo89\LaravelSevdeskApi\Constants\OrderStatus;
 use Mapo89\LaravelSevdeskApi\Constants\OrderType;
 use Mapo89\LaravelSevdeskApi\Models\SevOrder;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 
 /**
@@ -153,6 +154,31 @@ class Order extends ApiClient
         return Collection::make($this->_get(Routes::ORDER, [
             'startDate' => $startTimestamp,
             'endDate'   => $endTimestamp,
+        ]));
+    }
+
+    /**
+     * Retrieve a single order by its sevDesk ID.
+     */
+    public function get(int|string $orderId): SevOrder
+    {
+        $orders = $this->_get(Routes::ORDER . '/' . rawurlencode((string) $orderId));
+        if (!isset($orders[0])) {
+            throw (new ModelNotFoundException())->setModel(SevOrder::class, [$orderId]);
+        }
+
+        return SevOrder::make($orders[0]);
+    }
+
+    /**
+     * Retrieve a page of order positions with optional comma-separated embeds.
+     */
+    public function getPositions(int|string $orderId, int $offset = 0, int $limit = 100, ?string $embed = null): Collection
+    {
+        return Collection::make($this->_get(Routes::ORDER . '/' . rawurlencode((string) $orderId) . '/getPositions', [
+            'offset' => $offset,
+            'limit' => $limit,
+            'embed' => $embed,
         ]));
     }
 

@@ -4,11 +4,16 @@ namespace Mapo89\LaravelSevdeskApi\Tests\Unit;
 
 use Mapo89\LaravelSevdeskApi\Api\Utils\ApiClient;
 use Mapo89\LaravelSevdeskApi\Api\Invoice;
+use Mapo89\LaravelSevdeskApi\Api\Order;
+use Mapo89\LaravelSevdeskApi\Models\SevInvoice;
+use Mapo89\LaravelSevdeskApi\Models\SevOrder;
 use Mapo89\LaravelSevdeskApi\Tests\TestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
 
 class ApiClientTest extends TestCase
@@ -73,11 +78,63 @@ class ApiClientTest extends TestCase
         $this->assertSame($payload, json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR));
     }
 
-    private function mockTransport(ApiClient $api): MockHandler
+    #[DataProvider('documentEndpoints')]
+    public function test_retrieves_a_document_and_its_positions(string $apiClass, string $modelClass, string $resource): void
+    {
+        $api = new $apiClass();
+        $attributes = ['id' => '123', 'objectName' => $resource];
+        $handler = $this->mockTransport($api, [$attributes]);
+
+        $document = $api->get('123');
+
+        $this->assertInstanceOf($modelClass, $document);
+        $this->assertSame($attributes, $document->getAttributes());
+        $request = $handler->getLastRequest();
+        $this->assertSame('GET', $request->getMethod());
+        $this->assertSame("/api/v1/$resource/123", $request->getUri()->getPath());
+
+        $positions = [['id' => '5', 'name' => 'Consulting', 'quantity' => '2']];
+        $handler = $this->mockTransport($api, $positions);
+
+        $this->assertSame($positions, $api->getPositions(123, offset: 25, limit: 25, embed: 'part,unity')->all());
+        $request = $handler->getLastRequest();
+        $this->assertSame('GET', $request->getMethod());
+        $this->assertSame("/api/v1/$resource/123/getPositions", $request->getUri()->getPath());
+        $this->assertSame('offset=25&limit=25&embed=part%2Cunity', $request->getUri()->getQuery());
+        $this->assertSame('', (string) $request->getBody());
+    }
+
+    #[DataProvider('documentEndpoints')]
+    public function test_handles_empty_document_responses(string $apiClass, string $modelClass, string $resource): void
+    {
+        $api = new $apiClass();
+        $handler = $this->mockTransport($api, []);
+
+        $this->assertTrue($api->getPositions(123)->isEmpty());
+        $request = $handler->getLastRequest();
+        $this->assertSame("/api/v1/$resource/123/getPositions", $request->getUri()->getPath());
+        $this->assertSame('offset=0&limit=100', $request->getUri()->getQuery());
+
+        $this->mockTransport($api, []);
+        $this->expectException(ModelNotFoundException::class);
+        $this->expectExceptionMessage($modelClass);
+
+        $api->get(123);
+    }
+
+    public static function documentEndpoints(): array
+    {
+        return [
+            'invoice' => [Invoice::class, SevInvoice::class, 'Invoice'],
+            'order' => [Order::class, SevOrder::class, 'Order'],
+        ];
+    }
+
+    private function mockTransport(ApiClient $api, array $objects = [['id' => '123']]): MockHandler
     {
         config(['sevdesk-api.api_token' => 'test-token']);
         $handler = new MockHandler([
-            new Response(200, [], '{"objects":[{"id":"123"}]}'),
+            new Response(200, [], json_encode(['objects' => $objects], JSON_THROW_ON_ERROR)),
         ]);
         $client = new Client([
             'base_uri' => 'https://sevdesk.example',
