@@ -6,6 +6,10 @@
             "name": "Martin Appelmann",
             "email": "hello@martin-appelmann.de",
             "role": "Developer"
+        },
+        {
+            "name": "Manuel Postler",
+            "role": "Maintainer"
         }
     ],
     "homepage": "https://github.com/mapo-89/laravel-sevdesk-api",
