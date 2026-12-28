@@ -15,8 +15,6 @@
 Laravel integration for the Sevdesk REST API, with support for contacts, invoices,
 orders, and credit notes.
 
-[Deutsche Dokumentation](docs/de-de/README.md)
-
 ## Requirements
 
 - PHP 8.3 or later in the PHP 8 series
@@ -63,19 +61,38 @@ php artisan vendor:publish --provider="Mapo89\LaravelSevdeskApi\SevdeskApiServic
 | `invoice_type` | `SEVDESK_INVOICE_TYPE` | `RE` | Set the invoice type. |
 
 Run `php artisan sevdesk:user` to look up the user ID for `SEVDESK_SEV_USER`.
+Run `php artisan sevdesk:version` to check your account's Sevdesk API version.
+For Sevdesk API 2.0, configure `SEVDESK_TAX_RULE` to match your account's tax treatment.
 
 ## Usage
 
 ```php
+use Mapo89\LaravelSevdeskApi\Constants\OrderType;
 use Mapo89\LaravelSevdeskApi\Facades\SevdeskApi;
 
 $sevdesk = SevdeskApi::make();
-$drafts = $sevdesk->invoice()->allDraft();
+
+$customers = $sevdesk->contact()->allCustomers();
+$draftInvoices = $sevdesk->invoice()->allDraft();
+$nextInvoicePage = $sevdesk->invoice()->all(offset: 50, limit: 50);
+$proposals = $sevdesk->order()->all(OrderType::PROPOSAL);
+$draftCreditNotes = $sevdesk->creditNote()->allDraft();
 ```
 
-See the [package documentation](docs/README.md)
-for more examples and the [Sevdesk REST API documentation](https://hilfe.sevdesk.de/knowledge/sevdesk-rest-full-api)
-for endpoint details.
+### Create a draft invoice
+
+Set `SEVDESK_SEV_USER` to a valid Sevdesk user ID and replace `123` with
+the customer's contact ID. The example uses the `$sevdesk` instance above.
+
+```php
+$contactId = 123;
+$invoice = $sevdesk->invoice()->create($contactId, [
+    ['name' => 'Consulting', 'price' => 100, 'quantity' => 2],
+]);
+```
+
+See the [Sevdesk REST API documentation](https://hilfe.sevdesk.de/knowledge/sevdesk-rest-full-api)
+for endpoint and field details.
 
 ## Development
 
