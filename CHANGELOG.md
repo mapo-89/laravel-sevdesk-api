@@ -2,6 +2,11 @@
 
 All notable changes to `laravel-sevdesk-api` will be documented in this file
 
+## v2.0.1 - 2026-12-29
+
+### 📝 Documentation
+- Credit the package maintainer
+
 ## v2.0.0 - 2026-12-28
 
 ### 💥 Breaking Changes
