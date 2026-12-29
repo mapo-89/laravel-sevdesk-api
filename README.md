@@ -129,6 +129,7 @@ Report security issues to [info@postler.de](mailto:info@postler.de).
 ## Credits and license
 
 - Martin Appelmann, original author
+- Manuel Postler, maintainer
 - [All contributors](https://github.com/mapo-89/laravel-sevdesk-api/graphs/contributors)
 
 The package was generated with the [Laravel Package Boilerplate](https://laravelpackageboilerplate.com).
